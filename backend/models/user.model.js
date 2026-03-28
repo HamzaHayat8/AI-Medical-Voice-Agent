@@ -41,6 +41,16 @@ const userSchema = mongoose.Schema(
       type: Boolean,
       default: false,
     },
+      bio: {
+        type: String,
+        required: false,
+        trim: true,
+      },
+      socialLinks: {
+        type: Object,
+        required: false,
+        trim: true,
+      },
   },
   {
     timestamps: true,

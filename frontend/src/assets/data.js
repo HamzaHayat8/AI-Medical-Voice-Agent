@@ -1,4 +1,15 @@
-import { Wand2, Layout, Palette, Code, Share2, Layers } from "lucide-react";
+import {
+  Wand2,
+  Layout,
+  Palette,
+  Code,
+  Share2,
+  Layers,
+  AppWindowMac,
+  ShoppingCart,
+  CreditCard,
+  LayoutDashboardIcon,
+} from "lucide-react";
 import profile_img_1 from "./profile_img_1.png";
 import Landing_Page from "./landing-page.png";
 import E_Commerce from "./E-Commerce.jpg";
@@ -282,5 +293,32 @@ export const pricingPlans = [
     ],
     buttonText: "Contact Sales",
     isPopular: false,
+  },
+];
+
+export const datamap = [
+  {
+    name: "Landing Pages",
+    icon: AppWindowMac,
+    num: 12,
+    path: "/dashboard/landing-pages",
+  },
+  {
+    name: "Dashboard",
+    icon: LayoutDashboardIcon,
+    num: 12,
+    path: "/dashboard/dashboard-temp",
+  },
+  {
+    name: "Pricing Cards",
+    icon: CreditCard,
+    num: 8,
+    path: "/dashboard/pricing-cards",
+  },
+  {
+    name: "E-Commerce Store",
+    icon: ShoppingCart,
+    num: 6,
+    path: "/dashboard/ecommerce-store",
   },
 ];

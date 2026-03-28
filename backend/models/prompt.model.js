@@ -1,25 +1,30 @@
 import mongoose from "mongoose";
 
-const promptSchema = new mongoose.Schema({
-  user: {
-    type: mongoose.Schema.Types.ObjectId,
-    ref: "User",
-    required: true,
-  },
-  prompt: {
-    type: String,
-    required: true,
-  },
-  response: {
-    type: Object,
-    required: true,
-  },
-  createdAt: {
-    type: Date,
-    default: Date.now,
-    expires: 300,
-  },
-});
+const promptSchema = new mongoose.Schema(
+  {
+    user: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "User",
+      required: true,
+    },
 
-const promptes = mongoose.model("promptes", promptSchema);
-export default promptes;
+    prompt: {
+      type: String,
+      required: true,
+      trim: true,
+    },
+
+    response: {
+      html: String,
+      css: String,
+      js: String,
+    },
+  },
+  {
+    timestamps: true,
+  },
+);
+
+const Prompt = mongoose.model("Prompt", promptSchema);
+
+export default Prompt;

@@ -29,6 +29,13 @@ export const authApi = createApi({
       invalidatesTags: ["User"],
     }),
 
+    logoutUser: builder.mutation({
+      query: () => ({
+        url: "/logout",
+        method: "POST",
+      }),
+    }),
+
     setotp: builder.mutation({
       query: (data) => ({
         url: "/verify",
@@ -42,6 +49,15 @@ export const authApi = createApi({
 
       providesTags: ["User"],
     }),
+
+    updateUserProfile: builder.mutation({
+      query: (data) => ({
+        url: "/update",
+        method: "PUT",
+        body: data,
+      }),
+      invalidatesTags: ["User"],
+    }),
   }),
 });
 
@@ -50,4 +66,6 @@ export const {
   useLoginUserMutation,
   useGetUserProfileQuery,
   useSetotpMutation,
+  useLogoutUserMutation,
+  useUpdateUserProfileMutation,
 } = authApi;

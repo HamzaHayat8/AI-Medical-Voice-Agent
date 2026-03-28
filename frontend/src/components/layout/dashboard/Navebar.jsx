@@ -1,5 +1,4 @@
-import { useSelector } from "react-redux";
-import { Button } from "../../common/button";
+import { useDispatch, useSelector } from "react-redux";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -10,14 +9,35 @@ import {
 } from "../../common/dropdown-menu";
 import { Bell, Search } from "lucide-react";
 import React from "react";
+import { useNavigate } from "react-router-dom";
+import { useLogoutUserMutation } from "../../../features/auth/authApi";
+import { logout } from "../../../features/auth/authSlice";
+import { toast } from "sonner";
 
 function Navebar() {
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
   const user = useSelector((state) => state.auth.user);
+  const [logoutUser] = useLogoutUserMutation();
+
+  const handleLogout = async () => {
+    try {
+      await logoutUser().unwrap();
+      dispatch(logout());
+      navigate("/login");
+      toast.success("Logout successful!");
+    } catch (error) {
+      console.error(error);
+    }
+  };
 
   return (
     <div className="bg-[#131B2D] p-5 flex items-center justify-between border-b-2 border-[#334155]">
       {/* Logo + Brand */}
-      <div className="flex items-center  gap-2 ">
+      <div
+        onClick={() => navigate("/dashboard")}
+        className="flex items-center  gap-2 cursor-pointer"
+      >
         <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-linear-to-br from-indigo-600 to-purple-600 text-white font-bold text-xl shadow-md">
           AI
         </div>
@@ -60,8 +80,10 @@ function Navebar() {
           <DropdownMenuContent>
             <DropdownMenuGroup>
               <DropdownMenuLabel>My Account</DropdownMenuLabel>
-              <DropdownMenuItem>Profile</DropdownMenuItem>
-              <DropdownMenuItem>Logout</DropdownMenuItem>
+              <DropdownMenuItem onClick={() => navigate("/dashboard/profile")}>
+                Profile
+              </DropdownMenuItem>
+              <DropdownMenuItem onClick={handleLogout}>Logout</DropdownMenuItem>
             </DropdownMenuGroup>
           </DropdownMenuContent>
         </DropdownMenu>

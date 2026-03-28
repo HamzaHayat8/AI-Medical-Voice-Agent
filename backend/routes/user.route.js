@@ -7,6 +7,8 @@ import {
   loginUser,
   getUserProfile,
   optVerify,
+  logoutUser,
+  updateUserProfile,
 } from "../controllers/user.controller.js";
 import { authMiddleware } from "../middlewares/authMiddleware.js";
 
@@ -21,6 +23,11 @@ router.post("/register", registerUser);
 router.post("/login", loginUser);
 
 /*
+@name    /v1/user/logout
+*/
+router.post("/logout", authMiddleware, logoutUser);
+
+/*
 @name    /v1/user/profile
 */
 router.get("/profile", authMiddleware, getUserProfile);
@@ -29,5 +36,10 @@ router.get("/profile", authMiddleware, getUserProfile);
 @name    /v1/user/verify
 */
 router.post("/verify", optVerify);
+
+/*
+@name    /v1/user/update
+*/
+router.put("/update", authMiddleware, updateUserProfile);
 
 export default router;

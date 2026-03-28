@@ -58,9 +58,7 @@ export const createPrompt = asyncHandler(async (req, res) => {
 export const getPrompt = asyncHandler(async (req, res) => {
   const userId = req.user?._id;
 
-  const prompts = await Prompt.find({ user: userId }).sort({
-    createdAt: -1,
-  });
+  const prompts = await Prompt.find({ user: userId });
 
   return res.status(200).json({
     success: true,

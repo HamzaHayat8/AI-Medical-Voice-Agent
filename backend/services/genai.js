@@ -22,7 +22,7 @@ const genai = new GoogleGenAI({
 
 async function generateUI(prompt) {
   const response = await genai.models.generateContent({
-    model: "gemini-3-flash-preview", // ✅ FIXED MODEL
+    model: "gemini-3-flash-preview",
 
     contents: [
       {
@@ -61,6 +61,7 @@ Rules:
   const cleaned = text.replace(/```json|```/g, "").trim();
 
   return JSON.parse(cleaned);
+  
 }
 
 export { generateUI, promptSchema };

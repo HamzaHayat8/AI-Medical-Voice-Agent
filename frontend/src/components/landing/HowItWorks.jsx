@@ -1,7 +1,6 @@
 import { ProcessSteps } from "../../assets/data.js";
 
 export default function HowItWorks() {
-  console.log("3333", ProcessSteps);
 
   return (
     <section className="bg-[#0b1120] py-24 px-6 text-center">

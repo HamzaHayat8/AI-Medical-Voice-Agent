@@ -5,6 +5,7 @@ import { Check } from "lucide-react";
 import { useLoginUserMutation } from "../../features/auth/authApi";
 import { toast } from "sonner";
 import { Link, useNavigate } from "react-router-dom";
+import { useDispatch } from "react-redux";
 
 function LoginUser() {
   const navigate = useNavigate();
@@ -31,7 +32,7 @@ function LoginUser() {
         duration: 3000,
         position: "top-right",
       });
-      navigate("/dashboard");
+      await navigate("/dashboard");
     } catch (error) {
       toast.error(error?.data?.message, {
         duration: 3000,
@@ -102,7 +103,6 @@ function LoginUser() {
           </span>
         </p>
       </Link>
-      
     </Layout>
   );
 }

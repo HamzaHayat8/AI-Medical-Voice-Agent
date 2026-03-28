@@ -144,3 +144,58 @@ export const optVerify = asyncHandler(async (req, res) => {
 
   res.status(400).json({ message: "User not found" });
 });
+
+/*
+@name    logoutUser
+@desc    The user logs out
+@access  Public
+*/
+export const logoutUser = asyncHandler(async (req, res) => {
+  res.cookie("token", "", {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "strict",
+    maxAge: 0,
+  });
+
+  res.status(200).json({ message: "Logout successful" });
+});
+
+/*
+@name Update User Profile
+@desc    we can update the user profile from the database
+@access  Private
+*/
+
+export const updateUserProfile = asyncHandler(async (req, res) => {
+  const user = req.user.id;
+
+  if (!user) {
+    res.status(400).json({ message: "User not found" });
+  }
+
+  const { firstName, lastName, bio, socialLinks } = req.body;
+
+  if (!firstName || !lastName || !bio || !socialLinks) {
+    res.status(400).json({ message: "All fields are required" });
+  }
+
+  const updatedUser = await User.findByIdAndUpdate(
+    user,
+    {
+      firstName,
+      lastName,
+      bio,
+      socialLinks,
+    },
+    { new: true },
+  );
+
+  res.status(200).json({
+    _id: updatedUser._id,
+    name: updatedUser.name,
+    bio: updatedUser.bio,
+    socialLinks: updatedUser.socialLinks,
+    message: "User profile updated successfully",
+  });
+});
